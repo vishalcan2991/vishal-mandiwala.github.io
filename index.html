@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vishal Mandiwala — Portfolio</title>
+  <meta name="description" content="Portfolio website for Vishal Mandiwala — QA Automation, Telecom & Cloud." />
+  <meta property="og:title" content="Vishal Mandiwala — Portfolio" />
+  <meta property="og:description" content="QA Automation • Telecom • Cloud • Python • 5G Core" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#0b0e14; --panel:#11151f; --muted:#aab3c0; --text:#e8eef7; --brand:#0ea5e9; --accent:#22d3ee; --ring:0 0 0 4px rgba(14,165,233,.25) }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1080px;margin:auto;padding:0 20px}
+    .nav{position:sticky;top:0;backdrop-filter:saturate(120%) blur(10px);background:rgba(11,14,20,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:800;letter-spacing:.3px}
+    .menu{display:flex;gap:18px}
+    .menu a{padding:8px 12px;border-radius:999px;color:var(--muted)}
+    .menu a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:0 10px 20px rgba(0,0,0,.25);cursor:pointer}
+    .btn:hover{border-color:rgba(255,255,255,.18)}
+    .btn-primary{background:linear-gradient(180deg,rgba(14,165,233,.35),rgba(14,165,233,.15));border-color:rgba(14,165,233,.55)}
+    .pill{display:inline-block;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted)}
+    .hero{padding:72px 0 36px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .kicker{color:var(--accent);font-weight:600;letter-spacing:.25px}
+    h1{font-size:44px;line-height:1.1;margin:10px 0 14px}
+    .lead{color:#cfe3fb;opacity:.9;font-size:18px}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+    .shadow{box-shadow:0 20px 45px rgba(0,0,0,.35)}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .section{padding:34px 0}
+    .section h2{font-size:28px;margin:0 0 14px}
+    .sub{color:var(--muted);margin:0 0 20px}
+    .list{display:grid;gap:12px}
+    .item{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:9px}
+    .footer{padding:40px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+    img.portrait{width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.1);object-fit:cover}
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:13px}
+    .project{transition:transform .2s ease, border-color .2s ease}
+    .project:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.25);color:#aef9ff}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media (max-width: 900px){ .hero-grid, .grid-3, .grid-2, .split{grid-template-columns:1fr} h1{font-size:34px} }
+    .light{--bg:#f7fafc; --panel:#ffffff; --muted:#5b616e; --text:#0b0e14}
+    .light .card{border-color:rgba(0,0,0,.08)}
+    .light .menu a{color:#5b616e}
+    .toggle{cursor:pointer;border:none;background:transparent;font:inherit;color:var(--muted)}
+    .toggle:focus{outline:none;box-shadow:var(--ring);border-radius:10px}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Vishal<span style="color:var(--accent)">.</span></a>
+      <nav class="menu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle" id="modeToggle" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="pill kicker">IIM Ahmedabad - AGMP12 | NIT Surat | Development & Testing | Signaling and Policy | CSD | NPC | Nokia 5G R&D | Mavenir | Mobileum | Oracle | Ericsson | Kubernetes | Docker | 4G | 5G | Product Management</span>
+          <h1>Hi, I'm Vishal Mandiwala</h1>
+          <p class="lead">I am a seasoned <strong>telecom R&D and QA professional</strong> with expertise in <strong>development, testing, and product management</strong> across 4G and 5G Core networks. Skilled in <strong>Python automation, Kubernetes, Docker, CI/CD</strong>, I specialize in building scalable test frameworks and driving reliability for next-gen networks.</p>
+          <div class="badges">
+            <span class="chip">Python</span>
+            <span class="chip">Behave</span>
+            <span class="chip">Kubernetes</span>
+            <span class="chip">Docker</span>
+            <span class="chip">5G Core</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="resume.pdf" download>⬇️ Download Résumé</a>
+            <a class="btn" href="#contact">Contact Me</a>
+            <a class="btn" href="https://www.linkedin.com/in/vishal-mandiwala" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <!-- Place your uploaded photo as profile.jpg in the same folder as this HTML -->
+          <img class="portrait shadow" src="profile.jpg" alt="Vishal Mandiwala profile photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p class="sub">I am a seasoned telecom R&D and QA professional with expertise in development, testing, and product management across 4G and 5G Core networks. With hands-on experience at Nokia, Mavenir, Mobileum, Oracle, and Ericsson, I’ve worked on signaling, policy control, and cloud-native network functions, ensuring robust, high-performance telecom solutions.</p>
+      <p class="sub">As an IIM Ahmedabad (AGMP12) alumnus and NIT Surat graduate, I bring a mix of technical depth and business acumen, bridging engineering execution with strategic product thinking.</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <strong>Test Architect – Nokia 5G R&D</strong>
+          <ul class="list" style="margin:0;padding:0;list-style:none">
+            <li class="item"><span class="dot"></span><span>Led QA strategy for Core Signaling & Policy functions in 5G SA/NSA networks.</span></li>
+            <li class="item"><span class="dot"></span><span>Designed and automated Python-based test frameworks, improving regression coverage by 40%.</span></li>
+            <li class="item"><span class="dot"></span><span>Drove performance validation and cloud-native deployments on Kubernetes & Docker.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Senior QA Engineer – Mavenir</strong>
+          <ul class="list" style="margin:0;padding:0;list-style:none">
+            <li class="item"><span class="dot"></span><span>Delivered end-to-end testing for EPC/5G Core components, ensuring high reliability and scalability.</span></li>
+            <li class="item"><span class="dot"></span><span>Automated CI/CD test pipelines, reducing release cycle time by 30%.</span></li>
+            <li class="item"><span class="dot"></span><span>Partnered with cross-functional teams to resolve complex signaling defects quickly.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>QA & Automation Engineer – Mobileum</strong>
+          <ul class="list" style="margin:0;padding:0;list-style:none">
+            <li class="item"><span class="dot"></span><span>Owned signaling validation and policy control testing across roaming and fraud management solutions.</span></li>
+            <li class="item"><span class="dot"></span><span>Built automation suites in Python & Behave BDD to accelerate regression cycles.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Software Engineer – Oracle</strong>
+          <ul class="list" style="margin:0;padding:0;list-style:none">
+            <li class="item"><span class="dot"></span><span>Worked on telecom middleware and signaling products with a focus on scalability and protocol compliance.</span></li>
+            <li class="item"><span class="dot"></span><span>Collaborated on integration testing and optimized test execution on Linux/Unix.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Software Engineer – Ericsson</strong>
+          <ul class="list" style="margin:0;padding:0;list-style:none">
+            <li class="item"><span class="dot"></span><span>Contributed to 4G Core and policy products, strengthening end-to-end call/session validation.</span></li>
+            <li class="item"><span class="dot"></span><span>Enhanced test frameworks and mentored juniors on debugging and protocol analysis.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <p class="sub">A few things I’ve built, broken, and made better.</p>
+      <div class="grid grid-3">
+        <article class="card project">
+          <h3 style="margin:0 0 6px">5G Core Test Harness</h3>
+          <p class="sub" style="margin:0 0 10px">Python framework to simulate UE traffic and validate AMF/SMF flows.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pytest</span><span class="tag">pcap</span></div>
+        </article>
+        <article class="card project">
+          <h3 style="margin:0 0 6px">K8s Perf Tracker</h3>
+          <p class="sub" style="margin:0 0 10px">Automated perf snapshots with Prometheus + Grafana and release gates.</p>
+          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Grafana</span><span class="tag">Prometheus</span></div>
+        </article>
+        <article class="card project">
+          <h3 style="margin:0 0 6px">CI/CD Test Launcher</h3>
+          <p class="sub" style="margin:0 0 10px">One-click pipeline to run smoke/regression with dynamic env selection.</p>
+          <div class="tags"><span class="tag">Jenkins</span><span class="tag">Bash</span><span class="tag">Docker</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <strong>Core & Automation</strong>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">Python</span><span class="tag">pytest</span><span class="tag">Behave/BDD</span>
+            <span class="tag">Bash</span><span class="tag">Automation Frameworks</span>
+            <span class="tag">CI/CD (Jenkins, Git)</span>
+          </div>
+        </div>
+        <div class="card">
+          <strong>Cloud & DevOps</strong>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Helm</span>
+            <span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">ELK Stack</span>
+          </div>
+        </div>
+        <div class="card">
+          <strong>Telecom & Networking</strong>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">4G/5G Core</span><span class="tag">Signaling Protocols (SIP, Diameter, GTP, HTTP/2)</span>
+            <span class="tag">Policy & Charging Systems (CSD, NPC)</span>
+            <span class="tag">Packet Analysis (Wireshark, tcpdump, pcap)</span>
+          </div>
+        </div>
+        <div class="card">
+          <strong>Other</strong>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">Product Management</span><span class="tag">Agile/Scrum</span><span class="tag">SAFe PI Planning</span>
+            <span class="tag">Cross-functional Team Leadership</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p class="sub">Want to collaborate or chat? Drop a note.</p>
+      <form class="card" onsubmit="sendEmail(event)">
+        <label for="name">Name</label>
+        <input id="name" name="name" required placeholder="Your name" style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)" />
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required placeholder="you@example.com" style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)" />
+        <label for="msg">Message</label>
+        <textarea id="msg" name="message" rows="4" required placeholder="Your message" style="width:100%;margin:6px 0 14px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)"></textarea>
+        <button class="btn" type="submit">Send</button>
+        <p class="sub" style="margin:8px 0 0">This uses your email app via <code>mailto:</code>. For a backend form, I can wire up Formspree or a serverless function.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© <span id="year"></span> Vishal Mandiwala</span>
+      <div class="tags">
+        <a class="tag" href="https://www.linkedin.com/in/vishal-mandiwala" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="tag" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="tag" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year & theme toggle
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.getElementById('modeToggle');
+    const applyMode = () => {
+      document.body.classList.toggle('light', localStorage.getItem('mode') === 'light');
+      btn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+    };
+    btn.addEventListener('click', () => {
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      localStorage.setItem('mode', next);
+      applyMode();
+    });
+    if(!localStorage.getItem('mode')) localStorage.setItem('mode','dark');
+    applyMode();
+
+    // mailto sender
+    function sendEmail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const to = 'vishalcan2991@gmail.com';
+      const subject = encodeURIComponent('Website contact from ' + name);
+      const body = encodeURIComponent(msg + '\n\nFrom: ' + name + ' <' + email + '>');
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
