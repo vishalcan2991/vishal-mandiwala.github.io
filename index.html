@@ -119,10 +119,46 @@
 
         /* Hero Section */
         .hero {
-            padding: 100px 0 60px;
+            padding: 80px 0 60px;
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr 300px;
             gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img-glow {
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            filter: blur(25px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 1;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background-color: var(--bg-card);
         }
 
         .badge {
@@ -137,6 +173,7 @@
             font-size: 0.85rem;
             font-weight: 500;
             margin-bottom: 20px;
+            width: fit-content;
         }
 
         .badge-dot {
@@ -148,7 +185,7 @@
         }
 
         .hero h1 {
-            font-size: 3.25rem;
+            font-size: 3rem;
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -0.03em;
@@ -162,7 +199,7 @@
         }
 
         .hero p.subtitle {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
             max-width: 750px;
             margin-bottom: 32px;
@@ -173,7 +210,6 @@
             display: flex;
             flex-wrap: wrap;
             gap: 16px;
-            margin-bottom: 36px;
         }
 
         .pill {
@@ -423,6 +459,22 @@
         }
 
         /* Responsive Styles */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-image-wrapper {
+                order: -1;
+            }
+            .badge {
+                margin: 0 auto 20px;
+            }
+            .contact-pills {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.25rem; }
             .nav-links { display: none; }
@@ -450,9 +502,9 @@
     </header>
 
     <main class="container">
-        <!-- Hero Section -->
+        <!-- Hero Section with Profile Picture -->
         <section class="hero" id="about">
-            <div>
+            <div class="hero-content">
                 <div class="badge">
                     <span class="badge-dot"></span> Available for Cloud & Platform Engineering Leadership
                 </div>
@@ -465,6 +517,10 @@
                     <a href="tel:+918588827489" class="pill"><i class="fa-solid fa-phone"></i> +91 85888 27489</a>
                     <span class="pill"><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka, India</span>
                 </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="profile-img-glow"></div>
+                <img src="profile.jpg" alt="Vishal Mandiwala" class="profile-img" onerror="this.style.display='none'">
             </div>
         </section>
 
