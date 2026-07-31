@@ -1,277 +1,729 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vishal Mandiwala — Portfolio</title>
-  <meta name="description" content="Portfolio website for Vishal Mandiwala — QA Automation, Telecom & Cloud." />
-  <meta property="og:title" content="Vishal Mandiwala — Portfolio" />
-  <meta property="og:description" content="QA Automation • Telecom • Cloud • Python • 5G Core" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0ea5e9" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root{ --bg:#0b0e14; --panel:#11151f; --muted:#aab3c0; --text:#e8eef7; --brand:#0ea5e9; --accent:#22d3ee; --ring:0 0 0 4px rgba(14,165,233,.25) }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--text)}
-    a{color:inherit;text-decoration:none}
-    .container{max-width:1080px;margin:auto;padding:0 20px}
-    .nav{position:sticky;top:0;backdrop-filter:saturate(120%) blur(10px);background:rgba(11,14,20,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
-    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-    .brand{font-weight:800;letter-spacing:.3px}
-    .menu{display:flex;gap:18px}
-    .menu a{padding:8px 12px;border-radius:999px;color:var(--muted)}
-    .menu a:hover{color:var(--text);background:rgba(255,255,255,.06)}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:0 10px 20px rgba(0,0,0,.25);cursor:pointer}
-    .btn:hover{border-color:rgba(255,255,255,.18)}
-    .btn-primary{background:linear-gradient(180deg,rgba(14,165,233,.35),rgba(14,165,233,.15));border-color:rgba(14,165,233,.55)}
-    .pill{display:inline-block;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted)}
-    .hero{padding:72px 0 36px}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-    .kicker{color:var(--accent);font-weight:600;letter-spacing:.25px}
-    h1{font-size:44px;line-height:1.1;margin:10px 0 14px}
-    .lead{color:#cfe3fb;opacity:.9;font-size:18px}
-    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
-    .shadow{box-shadow:0 20px 45px rgba(0,0,0,.35)}
-    .grid{display:grid;gap:16px}
-    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .section{padding:34px 0}
-    .section h2{font-size:28px;margin:0 0 14px}
-    .sub{color:var(--muted);margin:0 0 20px}
-    .list{display:grid;gap:12px}
-    .item{display:flex;gap:12px;align-items:flex-start}
-    .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:9px}
-    .footer{padding:40px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
-    img.portrait{width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.1);object-fit:cover}
-    .tags{display:flex;flex-wrap:wrap;gap:8px}
-    .tag{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:13px}
-    .project{transition:transform .2s ease, border-color .2s ease}
-    .project:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
-    .cta{display:flex;gap:10px;flex-wrap:wrap}
-    .chip{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.25);color:#aef9ff}
-    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    @media (max-width: 900px){ .hero-grid, .grid-3, .grid-2, .split{grid-template-columns:1fr} h1{font-size:34px} }
-    .light{--bg:#f7fafc; --panel:#ffffff; --muted:#5b616e; --text:#0b0e14}
-    .light .card{border-color:rgba(0,0,0,.08)}
-    .light .menu a{color:#5b616e}
-    .toggle{cursor:pointer;border:none;background:transparent;font:inherit;color:var(--muted)}
-    .toggle:focus{outline:none;box-shadow:var(--ring);border-radius:10px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Mandiwala | Senior Specialist System Engineer & Cloud Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --bg-card-hover: #263346;
+            --accent-blue: #38bdf8;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #818cf8;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dim: #6b7280;
+            --border-color: #374151;
+            --border-highlight: rgba(56, 189, 248, 0.3);
+            --gradient-primary: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Effect */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(129, 140, 248, 0.04) 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Container & Navigation */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 15, 29, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .hero h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .contact-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .pill i {
+            color: var(--accent-blue);
+        }
+
+        .pill:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Section Title */
+        .section-header {
+            margin-bottom: 32px;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 12px;
+        }
+
+        /* Summary / Highlights Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-highlight);
+        }
+
+        .stat-card .icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .timeline-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 0.2s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--border-highlight);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .company-name {
+            font-size: 1rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .date-location {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .skill-group {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .skill-group h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-family: var(--font-sans);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Certifications & Education */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .cert-card, .edu-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .cert-item, .edu-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cert-item:last-child, .edu-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cert-title, .edu-degree {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        .cert-year, .edu-institution {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.88rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .nav-links { display: none; }
+            .card-header { flex-direction: column; gap: 6px; }
+            .two-column-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">Vishal<span style="color:var(--accent)">.</span></a>
-      <nav class="menu">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <button class="toggle" id="modeToggle" aria-label="Toggle theme">🌙</button>
-      </nav>
-    </div>
-  </header>
 
-  <main id="top" class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <span class="pill kicker">IIM Ahmedabad - AGMP12 | NIT Surat | Development & Testing | Signaling and Policy | CSD | NPC | Nokia 5G R&D | Mavenir | Mobileum | Oracle | Ericsson | Kubernetes | Docker | 4G | 5G | Product Management</span>
-          <h1>Hi, I'm Vishal Mandiwala</h1>
-          <p class="lead">I am a seasoned <strong>telecom R&D and QA professional</strong> with expertise in <strong>development, testing, and product management</strong> across 4G and 5G Core networks. Skilled in <strong>Python automation, Kubernetes, Docker, CI/CD</strong>, I specialize in building scalable test frameworks and driving reliability for next-gen networks.</p>
-          <div class="badges">
-            <span class="chip">Python</span>
-            <span class="chip">Behave</span>
-            <span class="chip">Kubernetes</span>
-            <span class="chip">Docker</span>
-            <span class="chip">5G Core</span>
-          </div>
-          <div class="cta">
-            <a class="btn btn-primary" href="resume.pdf" download>⬇️ Download Résumé</a>
-            <a class="btn" href="#contact">Contact Me</a>
-            <a class="btn" href="https://www.linkedin.com/in/vishal-mandiwala" target="_blank" rel="noreferrer">LinkedIn</a>
-          </div>
-        </div>
-        <div>
-          <!-- Place your uploaded photo as profile.jpg in the same folder as this HTML -->
-          <img class="portrait shadow" src="profile.jpg" alt="Vishal Mandiwala profile photo" />
-        </div>
-      </div>
-    </section>
+    <div class="ambient-glow"></div>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p class="sub">I am a seasoned telecom R&D and QA professional with expertise in development, testing, and product management across 4G and 5G Core networks. With hands-on experience at Nokia, Mavenir, Mobileum, Oracle, and Ericsson, I’ve worked on signaling, policy control, and cloud-native network functions, ensuring robust, high-performance telecom solutions.</p>
-      <p class="sub">As an IIM Ahmedabad (AGMP12) alumnus and NIT Surat graduate, I bring a mix of technical depth and business acumen, bridging engineering execution with strategic product thinking.</p>
-    </section>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><span>Vishal</span>.Mandiwala</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills & Expertise</a></li>
+                    <li><a href="#credentials">Education & Certs</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      <div class="grid grid-3">
-        <div class="card">
-          <strong>Test Architect – Nokia 5G R&D</strong>
-          <ul class="list" style="margin:0;padding:0;list-style:none">
-            <li class="item"><span class="dot"></span><span>Led QA strategy for Core Signaling & Policy functions in 5G SA/NSA networks.</span></li>
-            <li class="item"><span class="dot"></span><span>Designed and automated Python-based test frameworks, improving regression coverage by 40%.</span></li>
-            <li class="item"><span class="dot"></span><span>Drove performance validation and cloud-native deployments on Kubernetes & Docker.</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>Senior QA Engineer – Mavenir</strong>
-          <ul class="list" style="margin:0;padding:0;list-style:none">
-            <li class="item"><span class="dot"></span><span>Delivered end-to-end testing for EPC/5G Core components, ensuring high reliability and scalability.</span></li>
-            <li class="item"><span class="dot"></span><span>Automated CI/CD test pipelines, reducing release cycle time by 30%.</span></li>
-            <li class="item"><span class="dot"></span><span>Partnered with cross-functional teams to resolve complex signaling defects quickly.</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>QA & Automation Engineer – Mobileum</strong>
-          <ul class="list" style="margin:0;padding:0;list-style:none">
-            <li class="item"><span class="dot"></span><span>Owned signaling validation and policy control testing across roaming and fraud management solutions.</span></li>
-            <li class="item"><span class="dot"></span><span>Built automation suites in Python & Behave BDD to accelerate regression cycles.</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>Software Engineer – Oracle</strong>
-          <ul class="list" style="margin:0;padding:0;list-style:none">
-            <li class="item"><span class="dot"></span><span>Worked on telecom middleware and signaling products with a focus on scalability and protocol compliance.</span></li>
-            <li class="item"><span class="dot"></span><span>Collaborated on integration testing and optimized test execution on Linux/Unix.</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>Software Engineer – Ericsson</strong>
-          <ul class="list" style="margin:0;padding:0;list-style:none">
-            <li class="item"><span class="dot"></span><span>Contributed to 4G Core and policy products, strengthening end-to-end call/session validation.</span></li>
-            <li class="item"><span class="dot"></span><span>Enhanced test frameworks and mentored juniors on debugging and protocol analysis.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <div>
+                <div class="badge">
+                    <span class="badge-dot"></span> Available for Cloud & Platform Engineering Leadership
+                </div>
+                <h1>Senior Specialist <br><span class="gradient-text">System Engineering & Cloud Architect</span></h1>
+                <p class="subtitle">
+                    Dynamic System Engineering Specialist at AT&T with extensive expertise in Azure, Kubernetes, 5G Cloud-Native Infrastructure, OpenShift, and AI-driven Ops automation.
+                </p>
+                <div class="contact-pills">
+                    <a href="mailto:vishalcan2991@gmail.com" class="pill"><i class="fa-regular fa-envelope"></i> vishalcan2991@gmail.com</a>
+                    <a href="tel:+918588827489" class="pill"><i class="fa-solid fa-phone"></i> +91 85888 27489</a>
+                    <span class="pill"><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka, India</span>
+                </div>
+            </div>
+        </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <p class="sub">A few things I’ve built, broken, and made better.</p>
-      <div class="grid grid-3">
-        <article class="card project">
-          <h3 style="margin:0 0 6px">5G Core Test Harness</h3>
-          <p class="sub" style="margin:0 0 10px">Python framework to simulate UE traffic and validate AMF/SMF flows.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">pytest</span><span class="tag">pcap</span></div>
-        </article>
-        <article class="card project">
-          <h3 style="margin:0 0 6px">K8s Perf Tracker</h3>
-          <p class="sub" style="margin:0 0 10px">Automated perf snapshots with Prometheus + Grafana and release gates.</p>
-          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Grafana</span><span class="tag">Prometheus</span></div>
-        </article>
-        <article class="card project">
-          <h3 style="margin:0 0 6px">CI/CD Test Launcher</h3>
-          <p class="sub" style="margin:0 0 10px">One-click pipeline to run smoke/regression with dynamic env selection.</p>
-          <div class="tags"><span class="tag">Jenkins</span><span class="tag">Bash</span><span class="tag">Docker</span></div>
-        </article>
-      </div>
-    </section>
+        <!-- Summary Highlights -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="icon"><i class="fa-solid fa-cloud"></i></div>
+                <h3>Cloud Migration</h3>
+                <p>Architecting enterprise migrations across Azure, OpenStack, and containerized Kubernetes (CNF/VNF) environments.</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>5G & Telecom Core</h3>
+                <p>Deploying and integrating high-throughput 5G core suites, network security protocols, and heavy traffic monitoring.</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fa-solid fa-robot"></i></div>
+                <h3>GenAI & Automation</h3>
+                <p>Leveraging Python, Shell scripting, and GenAI workflows to streamline incident response and CI/CD pipelines.</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Tech Leadership</h3>
+                <p>Leading cross-functional teams, managing senior stakeholders, and conducting pre-sales and technical consulting.</p>
+            </div>
+        </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <div class="grid grid-2">
-        <div class="card">
-          <strong>Core & Automation</strong>
-          <div class="tags" style="margin-top:10px">
-            <span class="tag">Python</span><span class="tag">pytest</span><span class="tag">Behave/BDD</span>
-            <span class="tag">Bash</span><span class="tag">Automation Frameworks</span>
-            <span class="tag">CI/CD (Jenkins, Git)</span>
-          </div>
+        <!-- Experience Section -->
+        <section id="experience" style="margin-bottom: 80px;">
+            <div class="section-header">
+                <h2>Work Experience</h2>
+            </div>
+            <div class="timeline">
+
+                <!-- AT&T -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Senior Specialist System Engineering</div>
+                            <div class="company-name">AT&T Communication Services Pvt Ltd</div>
+                        </div>
+                        <div class="date-location">07/2025 – Present | Bengaluru, KA</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Lead end-to-end technical architecture and delivery initiatives for cloud-native infrastructure, partnering with global enterprise stakeholders to ensure high availability, operational continuity, and optimal performance.</li>
+                        <li>Drive cloud migration strategies across enterprise environments, incorporating Azure Cloud deployments, DevOps frameworks, and GenAI-driven automation to enhance operational efficiency.</li>
+                        <li>Orchestrate cross-functional lab operations and align with external technology vendors to improve node integration, mitigate technical risks, and expedite project timelines.</li>
+                    </ul>
+                </div>
+
+                <!-- Nokia -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Test Architect / Cloud Solution Lead</div>
+                            <div class="company-name">Nokia R&D</div>
+                        </div>
+                        <div class="date-location">12/2022 – 06/2025 | Bengaluru, KA</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Designed and deployed an automated test execution suite using Python and Shell scripting, streamlining workflows from cluster installation to heavy traffic monitoring and real-time reporting.</li>
+                        <li>Led database migration for AT&T (US enterprise account) from legacy VNF to containerized (CNF) Kubernetes environments, defining milestones, reducing downtime, and ensuring seamless customer adoption.</li>
+                        <li>Partnered with product engineering, SRE, and customer teams to resolve technical adoption blockers, refining product roadmaps based on client feedback.</li>
+                        <li>Deployed 5G core product suites on OpenStack, bare-metal, and Kubernetes clusters; conducted security validations and managed certificates for high-throughput interfaces (HTTP/2, Diameter).</li>
+                    </ul>
+                </div>
+
+                <!-- Mavenir -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Senior Member Of Technical Staff</div>
+                            <div class="company-name">Mavenir</div>
+                        </div>
+                        <div class="date-location">02/2022 – 12/2022 | Bengaluru, KA</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Orchestrated deployment and integration of enterprise cloud architectures on OpenStack and Kubernetes, enhancing system scalability and reliability.</li>
+                        <li>Diagnosed network traffic bottlenecks and system errors using advanced trace analysis, implementing corrective architecture fixes to ensure high availability.</li>
+                        <li>Collaborated across diverse cross-functional teams to deliver critical telecom product outcomes.</li>
+                    </ul>
+                </div>
+
+                <!-- Mobileum -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Tech Lead</div>
+                            <div class="company-name">Mobileum</div>
+                        </div>
+                        <div class="date-location">09/2021 – 01/2022 | Bengaluru, KA</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Managed performance metrics and scalability for Big Data Analytics platforms using Hadoop, Hive, Presto, and Spark, enabling data-driven decision-making across the enterprise.</li>
+                        <li>Led cross-functional teams in developing innovative telecom solutions and collaborated with product managers to define project specs.</li>
+                        <li>Mentored junior engineering staff in system design, optimization practices, hands-on coding, and cloud-native troubleshooting.</li>
+                    </ul>
+                </div>
+
+                <!-- Oracle -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Senior Consultant</div>
+                            <div class="company-name">Oracle India Pvt Ltd</div>
+                        </div>
+                        <div class="date-location">06/2018 – 08/2021 | Gurgaon, HR</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Achieved Top Consultant status for leading high-impact solution integration and addressing complex challenges in customer-facing architecture.</li>
+                        <li>Engineered a custom Python-based alarm monitoring and forwarding tool, streamlining operational response times and incident reporting.</li>
+                        <li>Provided technical advice for AT&T Mexico on-site deployments; created HLD/DLD/LLD solution designs and coordinated smooth production launches.</li>
+                    </ul>
+                </div>
+
+                <!-- Ericsson -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="role-title">Senior Engineer</div>
+                            <div class="company-name">Ericsson India Pvt Ltd</div>
+                        </div>
+                        <div class="date-location">11/2013 – 05/2018 | Gurgaon, HR</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Developed and implemented system architectures for next-generation mobile networks.</li>
+                        <li>Developed custom automation tools and audit scripts using Python and Shell Scripting to improve operational workflows.</li>
+                        <li>Managed configuration and high-availability routing for core enterprise nodes supporting data, voice, and messaging services.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills">
+            <div class="section-header">
+                <h2>Technical Competencies</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-cloud-arrow-up"></i> Cloud & Containers</h3>
+                    <div class="tags">
+                        <span class="tag">Azure Cloud</span>
+                        <span class="tag">Kubernetes (K8s)</span>
+                        <span class="tag">Red Hat OpenShift</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">OpenStack</span>
+                        <span class="tag">GCP Concepts</span>
+                        <span class="tag">GKE</span>
+                        <span class="tag">Oracle Cloud (OCI)</span>
+                        <span class="tag">Microservices</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-gears"></i> Automation & DevOps</h3>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Shell Scripting</span>
+                        <span class="tag">Jenkins CI/CD</span>
+                        <span class="tag">Ansible</span>
+                        <span class="tag">GenAI Automation</span>
+                        <span class="tag">LoadRunner</span>
+                        <span class="tag">JMeter</span>
+                        <span class="tag">Wireshark</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-network-wired"></i> Networking & Security</h3>
+                    <div class="tags">
+                        <span class="tag">HTTP/2</span>
+                        <span class="tag">REST/HTTP APIs</span>
+                        <span class="tag">Diameter</span>
+                        <span class="tag">Certificate Mgmt</span>
+                        <span class="tag">SDN</span>
+                        <span class="tag">TCP/IP</span>
+                        <span class="tag">High Availability (HA)</span>
+                        <span class="tag">DNS / UDP</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-database"></i> Data & Analytics</h3>
+                    <div class="tags">
+                        <span class="tag">Hadoop</span>
+                        <span class="tag">Apache Spark</span>
+                        <span class="tag">Hive</span>
+                        <span class="tag">Presto</span>
+                        <span class="tag">Oracle DB</span>
+                        <span class="tag">MariaDB</span>
+                        <span class="tag">Aerospike DB</span>
+                    </div>
+                </div>
+
+                <div class="skill-group" style="grid-column: span 2;">
+                    <h3><i class="fa-solid fa-user-tie"></i> Architecture & Leadership</h3>
+                    <div class="tags">
+                        <span class="tag">Solution Architecture (HLD/DLD/LLD)</span>
+                        <span class="tag">Technical Account Leadership</span>
+                        <span class="tag">Agile/Scrum Leadership</span>
+                        <span class="tag">Pre-Sales & Tech Consulting</span>
+                        <span class="tag">Stakeholder Management</span>
+                        <span class="tag">Customer Advocacy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Education -->
+        <section id="credentials">
+            <div class="section-header">
+                <h2>Education & Certifications</h2>
+            </div>
+            <div class="two-column-grid">
+                <!-- Certifications -->
+                <div class="cert-card">
+                    <h3 style="font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 20px;"><i class="fa-solid fa-award"></i> Certifications</h3>
+                    <div class="cert-item">
+                        <div class="cert-title">AZ-900 Microsoft Azure Fundamentals</div>
+                        <div class="cert-year">Microsoft Certified</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-title">Red Hat OpenShift Administration I (Containers & Kubernetes)</div>
+                        <div class="cert-year">Red Hat | 2024</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-title">Oracle Cloud Infrastructure Certified Architect Associate</div>
+                        <div class="cert-year">Oracle | 2019</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-title">CCNA (Cisco Certified Network Associate)</div>
+                        <div class="cert-year">Cisco</div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="edu-card">
+                    <h3 style="font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 20px;"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                    <div class="edu-item">
+                        <div class="edu-degree">AGMP Executive Education Program</div>
+                        <div class="edu-institution">IIM Ahmedabad | 03/2024</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-degree">B.Tech in Electronics & Communication</div>
+                        <div class="edu-institution">SVNIT Surat | 04/2013</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Vishal Mandiwala. Built for GitHub Pages.</p>
         </div>
-        <div class="card">
-          <strong>Cloud & DevOps</strong>
-          <div class="tags" style="margin-top:10px">
-            <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Helm</span>
-            <span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">ELK Stack</span>
-          </div>
-        </div>
-        <div class="card">
-          <strong>Telecom & Networking</strong>
-          <div class="tags" style="margin-top:10px">
-            <span class="tag">4G/5G Core</span><span class="tag">Signaling Protocols (SIP, Diameter, GTP, HTTP/2)</span>
-            <span class="tag">Policy & Charging Systems (CSD, NPC)</span>
-            <span class="tag">Packet Analysis (Wireshark, tcpdump, pcap)</span>
-          </div>
-        </div>
-        <div class="card">
-          <strong>Other</strong>
-          <div class="tags" style="margin-top:10px">
-            <span class="tag">Product Management</span><span class="tag">Agile/Scrum</span><span class="tag">SAFe PI Planning</span>
-            <span class="tag">Cross-functional Team Leadership</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p class="sub">Want to collaborate or chat? Drop a note.</p>
-      <form class="card" onsubmit="sendEmail(event)">
-        <label for="name">Name</label>
-        <input id="name" name="name" required placeholder="Your name" style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)" />
-        <label for="email">Email</label>
-        <input id="email" type="email" name="email" required placeholder="you@example.com" style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)" />
-        <label for="msg">Message</label>
-        <textarea id="msg" name="message" rows="4" required placeholder="Your message" style="width:100%;margin:6px 0 14px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text)"></textarea>
-        <button class="btn" type="submit">Send</button>
-        <p class="sub" style="margin:8px 0 0">This uses your email app via <code>mailto:</code>. For a backend form, I can wire up Formspree or a serverless function.</p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-      <span>© <span id="year"></span> Vishal Mandiwala</span>
-      <div class="tags">
-        <a class="tag" href="https://www.linkedin.com/in/vishal-mandiwala" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="tag" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="tag" href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Year & theme toggle
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const btn = document.getElementById('modeToggle');
-    const applyMode = () => {
-      document.body.classList.toggle('light', localStorage.getItem('mode') === 'light');
-      btn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
-    };
-    btn.addEventListener('click', () => {
-      const next = document.body.classList.contains('light') ? 'dark' : 'light';
-      localStorage.setItem('mode', next);
-      applyMode();
-    });
-    if(!localStorage.getItem('mode')) localStorage.setItem('mode','dark');
-    applyMode();
-
-    // mailto sender
-    function sendEmail(e){
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const msg = document.getElementById('msg').value.trim();
-      const to = 'vishalcan2991@gmail.com';
-      const subject = encodeURIComponent('Website contact from ' + name);
-      const body = encodeURIComponent(msg + '\n\nFrom: ' + name + ' <' + email + '>');
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    }
-  </script>
 </body>
 </html>
